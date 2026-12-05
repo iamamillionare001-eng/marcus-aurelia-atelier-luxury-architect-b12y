@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AURELIA ATELIER — Luxury Architectural Visualization &amp; Spatial Design Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aurelia Atelier showcases premium architectural visualisation with real‑time 3D experiences, bespoke spatial design services and a seamless booking flow.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Editorial Serif for headings, Geometric Sans for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Full‑viewport 3D canvas -->
+    <div id="scene"></div>
+
+    <!-- Glassmorphic sticky navigation -->
+    <nav class="glass-nav">
+        <div class="logo">AURELIA ATELIER</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero section with lighting controls -->
+    <section id="hero" class="section hero">
+        <div class="hero-content">
+            <h1>Aurelia Atelier</h1>
+            <p>Luxury Architectural Visualization &amp; Spatial Design</p>
+            <div class="lighting-controls">
+                <button data-mode="golden" class="active">Golden Hour</button>
+                <button data-mode="twilight">Twilight</button>
+                <button data-mode="studio">Studio Daylight</button>
+            </div>
+            <a href="#projects" class="cta-btn">Explore Projects</a>
+        </div>
+    </section>
+
+    <!-- Projects showcase with 3D‑tilt cards -->
+    <section id="projects" class="section projects">
+        <h2>Featured Works</h2>
+        <div class="grid">
+            <article class="card" data-project="1">
+                <div class="card-inner">
+                    <img src="https://via.placeholder.com/600x400?text=Project+1" alt="Project 1">
+                    <h3>Brutalist Pavilion</h3>
+                </div>
+            </article>
+            <article class="card" data-project="2">
+                <div class="card-inner">
+                    <img src="https://via.placeholder.com/600x400?text=Project+2" alt="Project 2">
+                    <h3>Urban Loft</h3>
+                </div>
+            </article>
+            <article class="card" data-project="3">
+                <div class="card-inner">
+                    <img src="https://via.placeholder.com/600x400?text=Project+3" alt="Project 3">
+                    <h3>Resort Villa</h3>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Modal viewer (hidden by default) -->
+    <div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <h2 id="modal-title">Project Title</h2>
+            <div class="modal-body">
+                <img src="" alt="">
+                <p>Project description goes here. High‑resolution renders, material specs, and design intent.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services breakdown -->
+    <section id="services" class="section services">
+        <h2>Our Services</h2>
+        <div class="service-list">
+            <article class="service">
+                <h3>Architectural Visualization</h3>
+                <p>Photorealistic 3D renders, immersive walkthroughs, and VR experiences.</p>
+            </article>
+            <article class="service">
+                <h3>Spatial Design</h3>
+                <p>Conceptual interior architecture, material curation, and lighting design.</p>
+            </article>
+            <article class="service">
+                <h3>Consultation &amp; Branding</h3>
+                <p>Strategic brand positioning through visual storytelling and design language.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact / Booking form -->
+    <section id="contact" class="section contact">
+        <h2>Book a Consultation</h2>
+        <form id="booking-form" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" name="date" required>
+                <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+                <label for="message">Project Brief</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+                <span class="error-msg"></span>
+            </div>
+            <button type="submit" class="submit-btn">Send Request</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Aurelia Atelier. All rights reserved.</p>
+    </footer>
+
+    <!-- Optional audio elements for UI chimes (sources to be added) -->
+    <audio id="chime-hover" preload="auto"></audio>
+    <audio id="chime-click" preload="auto"></audio>
+</body>
+</html>
